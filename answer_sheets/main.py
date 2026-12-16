@@ -12,7 +12,7 @@ from part3_bubble_detection import recognize_answers
 # ==========================================
 
 original, gray, denoised, binary = preprocess_image(
-    "answer_sheets/answer.png"
+    "answer_sheets/answer_filled.png"
 )
 
 if original is not None:
