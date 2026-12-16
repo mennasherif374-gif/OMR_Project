@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 
 from preprocessing import preprocess_image
 from bubble_detection import detect_bubbles
-from answer_recognition import recognize_answers
+from part3_bubble_detection import recognize_answers
 
 
 # ==========================================
