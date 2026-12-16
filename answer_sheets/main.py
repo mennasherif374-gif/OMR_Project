@@ -173,6 +173,22 @@ if original is not None:
 
     print("\nAnswer recognition completed successfully!")
 
+    # ==========================================
+    # Step 8: Grading (Stage 4 - grading.py)
+    # ==========================================
+
+    import os
+    import sys
+
+    sys.path.insert(0, os.path.dirname(
+        os.path.dirname(os.path.abspath(__file__))
+    ))
+    import grading
+
+    grading.print_report(
+        grading.grade_exam(grading.ANSWER_KEY, answers)
+    )
+
 else:
 
     print("Error: Could not process the answer sheet!")
