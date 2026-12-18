@@ -1,6 +1,9 @@
 
 import cv2
 import matplotlib.pyplot as plt
+import sys
+sys.path.append("Stage2_Sheet_Detection")
+from stage2 import process_sheet
 
 from preprocessing import preprocess_image
 from bubble_detection import detect_bubbles
@@ -11,9 +14,17 @@ from part3_bubble_detection import recognize_answers
 # Step 1: Image Preprocessing
 # ==========================================
 
-original, gray, denoised, binary = preprocess_image(
-    "answer_sheets/answer_filled.png"
-)
+result = process_sheet("answer_sheets/answer_filled.png")
+
+if result is None:
+    print("Could not process the sheet")
+    exit()
+
+original = result["warped"]
+gray = result["warped_gray"]
+denoised = result["warped_denoised"]
+binary = result["warped_binary"]
+
 
 if original is not None:
 
@@ -87,6 +98,11 @@ if original is not None:
     # ==========================================
 
     answers = recognize_answers(binary, bubbles)
+    if not answers:
+        print("Could not read the answers from this sheet.")
+        print("No grade will be calculated.")
+        exit()
+
 
     print("\n========== STUDENT ANSWERS ==========")
 
