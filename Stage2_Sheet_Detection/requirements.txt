@@ -1,3 +1,0 @@
-opencv-python>=4.5
-numpy>=1.21
-matplotlib>=3.3   # only needed to display debug images (show_debug / run_phase2_demo.py without --no-show)
