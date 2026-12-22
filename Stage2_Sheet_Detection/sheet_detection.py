@@ -1,8 +1,3 @@
-"""
-sheet_detection.py
-Stage 2 - Part 1: find the answer sheet inside the photo
-and order its four corners.
-"""
 
 import cv2
 import numpy as np

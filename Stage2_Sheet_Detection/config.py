@@ -1,8 +1,4 @@
-"""
-config.py
-All the fixed values of the answer sheet template.
-Change the numbers here only if the answer sheet design changes.
-"""
+
 
 
 import cv2

@@ -1,9 +1,4 @@
-"""
-stage2.py
-Stage 2 - the complete process: sheet detection, alignment,
-table detection and bubble coordinates.
-This is the file the next stage imports.
-"""
+
 
 import cv2
 import numpy as np

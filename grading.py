@@ -1,14 +1,4 @@
-"""
-OMR Project - Stage 4: Answer Evaluation & Grading
 
-This file compares the student's answers (read from the provided sample sheet)
-with the project's SAMPLE answer key.
-
-IMPORTANT:
-- ANSWER_KEY is the sample key created earlier for testing; it is not an official exam key.
-- STUDENT_ANSWERS were read manually from the Otsu-thresholded sheet in the screenshot.
-- When Stage 3 is ready, replace STUDENT_ANSWERS with the dictionary returned by Bubble Detection.
-"""
 
 ANSWER_KEY = {
     1: "C",  2: "A",  3: "D",  4: "B",  5: "C",

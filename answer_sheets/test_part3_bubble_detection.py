@@ -1,22 +1,4 @@
-# -*- coding: utf-8 -*-
-"""
-اختبارات الجزء الثالث (Bubble Detection) على كود الفريق الحقيقي.
 
-بتشتغل على:
-  * answer_sheets/answer.png          (التمبلت الفاضي عندهم)
-  * answer_sheets/answer_filled.png   (الورقة المظللة اللي هم عملوها)
-
-وفيها اختبارات بتظلل دوائر بنفسها على التمبلت الفاضي عشان تتأكد إن
-السؤال الفاضي والمظلل بأكتر من اختيار بيتقرا صح.
-
-التشغيل من جوه فولدر answer_sheets (جنب باقي ملفات الفريق):
-
-    python -m unittest test_part3_bubble_detection -v
-
-أو من أي مكان:
-
-    python test_part3_bubble_detection.py
-"""
 
 import os
 import sys

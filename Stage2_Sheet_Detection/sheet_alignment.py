@@ -1,13 +1,21 @@
-"""
-sheet_alignment.py
-Stage 2 - Part 2: correct the perspective and the rotation of the sheet,
-then prepare the aligned image for the next stages.
-"""
+
+
+import os
+import sys
 
 import cv2
 import numpy as np
 
 from config import CANVAS_WIDTH, CANVAS_HEIGHT, HEADER_TOP, HEADER_BOTTOM
+
+# Stage 1 lives in answer_sheets/preprocessing.py, so add that folder to the
+# path and reuse its function instead of repeating the same three steps here.
+_STAGE1_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                           "answer_sheets")
+if _STAGE1_DIR not in sys.path:
+    sys.path.insert(0, _STAGE1_DIR)
+
+from preprocessing import preprocess_array
 
 
 def align_sheet(image, corners):
@@ -82,18 +90,7 @@ def align_and_orient(image, corners):
 
 def binarize(image):
 
-    # Step 1: Convert to Grayscale
-    gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
-
-    # Step 2: Remove Noise
-    denoised = cv2.medianBlur(gray, 3)
-
-    # Step 3: Apply Otsu Thresholding
-    _, binary = cv2.threshold(
-        denoised,
-        0,
-        255,
-        cv2.THRESH_BINARY + cv2.THRESH_OTSU
-    )
-
-    return gray, denoised, binary
+    # Grayscale, noise removal and Otsu thresholding are Stage 1's job
+    # (answer_sheets/preprocessing.py). Stage 2 calls that function here so the
+    # whole project uses one implementation of the preprocessing.
+    return preprocess_array(image)

@@ -1,14 +1,4 @@
-"""
-Stage 2 - Sheet Detection and Alignment.
 
-This file lets other files import the Stage 2 functions.
-It adds this folder to the Python path, so the imports below work
-whether the folder is used as a folder or as a package.
-
-The next stage only needs:
-
-    from stage2 import process_sheet
-"""
 
 import os
 import sys

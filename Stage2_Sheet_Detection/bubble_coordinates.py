@@ -1,8 +1,4 @@
-"""
-bubble_coordinates.py
-Stage 2 - Part 3: find the answer tables, build the coordinates of the
-120 bubbles and the regions of the questions.
-"""
+
 
 import cv2
 

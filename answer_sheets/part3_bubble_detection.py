@@ -1,47 +1,14 @@
-# -*- coding: utf-8 -*-
-"""
-Part 3 — Bubble Detection  (الشخص الثالث)  —  نسخة مدمجة مع كود الفريق
-=====================================================================
-المسؤولية: قراءة اختيارات الطالب من الورقة بعد ما الفريق يجهّزها.
 
-مكان الملف في البايبلاين بتاع الفريق:
-
-    preprocessing.preprocess_image(path)      # الجزء الأول
-        -> (original, gray, denoised, binary)
-    bubble_detection.detect_bubbles(binary)   # اكتشاف الدوائر
-        -> [(x, y, w, h), ...]  120 مربع
-    part3_bubble_detection.read_sheet(binary, bubbles)   # <-- الملف ده
-        -> answers
-    grading.grade_exam(ANSWER_KEY, answers)
-
-ملاحظات مهمة عن كود الفريق زي ما هو موجود فعلاً:
-  * مفيش جزء تاني (Sheet Detection & Alignment) في الريبو، فمفيش Warping
-    ولا تمبلت بإحداثيات ثابتة. الورقة بتتقري زي ما هي.
-  * صورة الـ binary جاية من Otsu في preprocessing.py، يعني الحبر أسود (0)
-    والورق أبيض (255) — عكس النسخة القديمة بتاعتي اللي كانت الحبر فيها 255.
-  * الشبكة 15 صف × 8 دوائر = 120 دائرة، وكل صف فيه سؤالين:
-    أول 4 دوائر = الأسئلة 1..15، وآخر 4 دوائر = الأسئلة 16..30.
-
-المنطق بتاعي زي ما هو: نسبة السواد جوه كل دائرة، وقرار لكل سؤال
-(A/B/C/D أو فاضي أو متعدد أو غير مؤكد)، ورفض الورقة لو القراءة مش موثوقة
-بدل ما نطلّع درجة غلط.
-
-الاستخدام من main.py بتاع الفريق (سطر واحد يتغير):
-
-    from part3_bubble_detection import recognize_answers   # بدل answer_recognition
-"""
 
 import numpy as np
 import cv2
 
-# --- شكل ورقة الفريق (ثابت في كودهم: 15 صف × 8 دوائر) ----------------------
 ROWS = 15
 BUBBLES_PER_ROW = 8
 CHOICES = ("A", "B", "C", "D")
 QUESTIONS_PER_COLUMN = 15
-QUESTION_COUNT = ROWS * 2          # 30 سؤال، سؤالين في كل صف
+QUESTION_COUNT = ROWS * 2          
 
-# --- حدود القراءة (متظبطة على ورقتهم answer.png / answer_filled.png) -------
 INNER_FACTOR = 0.55      # نقرا الدايرة الداخلية 55% من نصف القطر بس
 INK_MAX = 128            # البكسل اللي قيمته أقل من كده يعتبر حبر (Otsu بتاعهم)
 BLANK_MAX = 0.22         # أقل من كده: مفيش حاجة متظللة
